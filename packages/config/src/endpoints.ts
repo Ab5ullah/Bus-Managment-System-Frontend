@@ -20,6 +20,7 @@ export const API_ENDPOINTS = {
   },
   ACCOUNTS: {
     PROFILE: "/api/accounts/profile/",
+    STAFF: "/api/accounts/staff/",
     DELETE_ACCOUNT: "/api/accounts/delete-account/",
     SAVED_PASSENGERS: "/api/accounts/saved-passengers/",
     savedPassengerDetail: (id: string) =>

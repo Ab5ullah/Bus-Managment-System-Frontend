@@ -447,6 +447,16 @@
     "openDjangoAdmin": "Django Admin میں عملہ شامل کریں",
     "djangoAdminNote": "Counter Agent، Operator، یا Conductor منتخب کریں اور Active + Verified نشان زد کریں۔",
     "crewRosterTitle": "ڈرائیورز اور کنڈکٹرز روسٹر",
-    "crewRosterDesc": "ٹرپس کے لیے تفویض کردہ ڈرائیور لائسنس اور کنڈکٹر پروفائلز کا انتظام کریں۔"
+    "crewRosterDesc": "ٹرپس کے لیے تفویض کردہ ڈرائیور لائسنس اور کنڈکٹر پروفائلز کا انتظام کریں۔",
+    "directoryTitle": "فعال عملے کی ڈائریکٹری",
+    "directoryDesc": "فعال آپریٹرز، سپر ایڈمنز، کاؤنٹر ایجنٹس، اور کنڈکٹرز دیکھیں۔",
+    "searchPlaceholder": "نام، فون، ای میل، یا ایمپلائی آئی ڈی تلاش کریں...",
+    "allRoles": "تمام کردار",
+    "activeOnly": "فعال",
+    "inactiveOnly": "غیر فعال",
+    "noStaffFound": "موجودہ فلٹرز کے مطابق کوئی عملہ نہیں ملا۔",
+    "active": "فعال",
+    "inactive": "غیر فعال",
+    "employeeId": "ایمپلائی آئی ڈی"
   }
 }

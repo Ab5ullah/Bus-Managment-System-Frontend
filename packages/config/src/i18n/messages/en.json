@@ -447,6 +447,16 @@
     "openDjangoAdmin": "Add Staff in Django Admin",
     "djangoAdminNote": "Select Counter Agent, Operator, or Conductor role and mark Active + Verified.",
     "crewRosterTitle": "Drivers & Conductors Roster",
-    "crewRosterDesc": "Manage operational driver licenses and conductor profiles assigned to trips."
+    "crewRosterDesc": "Manage operational driver licenses and conductor profiles assigned to trips.",
+    "directoryTitle": "Active Staff Directory",
+    "directoryDesc": "View active Operators, Super Admins, Counter Agents, and Conductors.",
+    "searchPlaceholder": "Search name, phone, email, or employee ID...",
+    "allRoles": "All Roles",
+    "activeOnly": "Active",
+    "inactiveOnly": "Inactive",
+    "noStaffFound": "No staff accounts match the current filters.",
+    "active": "Active",
+    "inactive": "Inactive",
+    "employeeId": "Employee ID"
   }
 }

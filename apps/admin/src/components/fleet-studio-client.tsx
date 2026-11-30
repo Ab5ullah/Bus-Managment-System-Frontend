@@ -69,6 +69,7 @@ interface ConductorRecord {
   full_name: string;
   employee_id: string;
   phone: string;
+  user_email?: string | null;
   status: string;
   status_display: string;
   is_active: boolean;
@@ -114,6 +115,8 @@ export function FleetStudioClient() {
   const [conName, setConName] = useState("");
   const [conEmpId, setConEmpId] = useState("");
   const [conPhone, setConPhone] = useState("");
+  const [conEmail, setConEmail] = useState("");
+  const [conPassword, setConPassword] = useState("");
   const [conStatus, setConStatus] = useState("AVAILABLE");
 
   const qs = new URLSearchParams({
@@ -293,12 +296,18 @@ export function FleetStudioClient() {
     e.preventDefault();
     setErrorMsg(null);
     try {
-      const payload = {
-        full_name: conName,
-        employee_id: conEmpId,
-        phone: conPhone,
+      const payload: Record<string, string> = {
+        full_name: conName.trim(),
+        employee_id: conEmpId.trim(),
+        phone: conPhone.trim(),
         status: conStatus,
       };
+      if (conEmail.trim()) {
+        payload.email = conEmail.trim();
+      }
+      if (conPassword) {
+        payload.password = conPassword;
+      }
       await adminFetch(
         editingConductor
           ? API_ENDPOINTS.FLEET.conductorDetail(editingConductor.id)
@@ -310,8 +319,15 @@ export function FleetStudioClient() {
       setConName("");
       setConEmpId("");
       setConPhone("");
-      setSuccessMsg("Conductor record saved.");
+      setConEmail("");
+      setConPassword("");
+      setSuccessMsg(
+        conPassword
+          ? "Conductor saved and login account provisioned (verified, no OTP required)."
+          : "Conductor record saved."
+      );
       await queryClient.invalidateQueries({ queryKey: ["admin-conductors"] });
+      await queryClient.invalidateQueries({ queryKey: ["admin-staff"] });
     } catch (err) {
       setErrorMsg(err instanceof ApiException ? err.message : "Failed to save conductor.");
     }
@@ -320,6 +336,7 @@ export function FleetStudioClient() {
   const handleDeleteConductor = async (id: string) => {
     await adminFetch(API_ENDPOINTS.FLEET.conductorDetail(id), getValidAccessToken, { method: "DELETE" });
     await queryClient.invalidateQueries({ queryKey: ["admin-conductors"] });
+    await queryClient.invalidateQueries({ queryKey: ["admin-staff"] });
   };
 
   const studioSeatsForMap: SeatMapItem[] = (busDetailQuery.data?.seats ?? []).map((s) => ({
@@ -898,7 +915,29 @@ export function FleetStudioClient() {
                 </div>
                 <div className="space-y-1">
                   <Label>Phone</Label>
-                  <Input required value={conPhone} onChange={(e) => setConPhone(e.target.value)} />
+                  <Input required value={conPhone} onChange={(e) => setConPhone(e.target.value)} placeholder="+923005554321" />
+                </div>
+                <div className="space-y-1">
+                  <Label>Email (optional)</Label>
+                  <Input
+                    type="email"
+                    value={conEmail}
+                    onChange={(e) => setConEmail(e.target.value)}
+                    placeholder="conductor@safarline.pk"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <Label>Login Password (optional)</Label>
+                  <Input
+                    type="password"
+                    minLength={8}
+                    value={conPassword}
+                    onChange={(e) => setConPassword(e.target.value)}
+                    placeholder={editingConductor ? "Leave blank to keep existing" : "Min 8 chars (verified, no OTP)"}
+                  />
+                  <p className="text-[11px] text-muted-foreground">
+                    Setting a password provisions a verified Conductor login immediately (no OTP needed).
+                  </p>
                 </div>
                 <div className="space-y-1">
                   <Label>Status</Label>
@@ -921,7 +960,14 @@ export function FleetStudioClient() {
                     <Button
                       type="button"
                       variant="outline"
-                      onClick={() => setEditingConductor(null)}
+                      onClick={() => {
+                        setEditingConductor(null);
+                        setConName("");
+                        setConEmpId("");
+                        setConPhone("");
+                        setConEmail("");
+                        setConPassword("");
+                      }}
                     >
                       Cancel
                     </Button>
@@ -947,6 +993,7 @@ export function FleetStudioClient() {
                           <p className="font-semibold">{c.full_name}</p>
                           <p className="font-mono text-xs text-muted-foreground">
                             {c.employee_id} · {c.phone}
+                            {c.user_email ? ` · ${c.user_email}` : ""}
                           </p>
                         </div>
                         <div className="flex items-center gap-2">
@@ -960,6 +1007,8 @@ export function FleetStudioClient() {
                               setConName(c.full_name);
                               setConEmpId(c.employee_id);
                               setConPhone(c.phone);
+                              setConEmail(c.user_email ?? "");
+                              setConPassword("");
                               setConStatus(c.status);
                             }}
                           >
